@@ -1,0 +1,32 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+
+data = {
+    "Hours": [1, 2, 3, 4, 5],
+    "Marks": [35, 40, 50, 55, 65]
+}
+
+df = pd.DataFrame(data)
+
+X = df[["Hours"]]
+y = df["Marks"]
+
+
+model = LinearRegression()
+model.fit(X, y)
+
+
+hours = float(input("Enter study hours: "))
+predicted = model.predict([[hours]])
+
+print(f"Predicted Marks: {predicted[0]:.2f}")
+
+
+plt.scatter(X, y)
+plt.plot(X, model.predict(X), color='red')
+plt.xlabel("Hours")
+plt.ylabel("Marks")
+plt.show()
